@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "Password": {
+      "title": "Password",
+      "description": "A saved generated password",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The user ID of the owner"
+        },
+        "title": {
+          "type": "string",
+          "description": "Optional title for the password"
+        },
+        "password": {
+          "type": "string",
+          "description": "The generated password"
+        },
+        "createdAt": {
+          "type": "timestamp",
+          "description": "When the password was saved"
+        },
+        "length": {
+          "type": "number",
+          "description": "Length of the password"
+        },
+        "options": {
+          "type": "map",
+          "description": "Options used to generate the password"
+        }
+      },
+      "required": ["uid", "password", "createdAt", "length", "options"]
+    }
+  },
+  "firestore": {
+    "/passwords/{passwordId}": {
+      "schema": {
+        "$ref": "#/entities/Password"
+      },
+      "description": "Saved passwords for users"
+    }
+  }
+}
